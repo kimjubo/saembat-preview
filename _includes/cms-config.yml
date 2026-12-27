@@ -1,6 +1,5 @@
 site_url: {{ site.url }}{{ site.baseurl }}
-logo_url: {{ site.baseurl }}/assets/icon.svg
-locale: ko
+logo: { src: {{ site.baseurl }}/assets/icon.svg }
 app_title: 샘밭성당 관리자
 media_folder: assets/uploads
 public_folder: /assets/uploads
