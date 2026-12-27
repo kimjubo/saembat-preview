@@ -1,5 +1,5 @@
 ---
-title: 샘밭성당
+title: 본당 소개
 permalink: /about/
 summary: 두 공소에서 시작해 2005년에 본당이 된 공동체입니다.
 ---
