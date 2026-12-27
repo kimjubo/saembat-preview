@@ -4,6 +4,7 @@ backend:
   name: github
   repo: {{ site.repository }}
   branch: main
+  auth_methods: [token]
   commit_messages:
     create: "{% raw %}{{collection}} 새 글: {{slug}}{% endraw %}"
     update: "{% raw %}{{collection}} 고침: {{slug}}{% endraw %}"
