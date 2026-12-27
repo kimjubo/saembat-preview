@@ -12,7 +12,7 @@ GitHub Pages가 Jekyll로 직접 빌드합니다. 별도 서버와 빌드 스크
 
 | 위치 | 내용 |
 |---|---|
-| `_notices`, `_bulletins`, `_albums`, `_pages` | 글(마크다운) |
+| `_notices`, `_bulletins`, `_albums`, `_intro` | 글(마크다운) |
 | `_data/mass.json`, `_data/site.json` | 미사 시간, 첫 화면 문구, 연락처 |
 | `admin/` | Sveltia CMS 편집기. 설정은 `_includes/cms-config.yml` |
 

@@ -59,11 +59,11 @@ collections:
       - { name: photos, label: 사진, widget: image, multiple: true, required: false }
       - { name: link, label: 다른 곳에 있는 사진 주소, widget: string, required: false }
       - { name: body, label: 설명, widget: markdown, required: false }
-  - name: pages
+  - name: intro
     label: 소개 글
     label_singular: 소개 글
     icon: article
-    folder: _pages
+    folder: _intro
     create: false
     delete: false
     summary: "{% raw %}{{title}}{% endraw %}"

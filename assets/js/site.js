@@ -34,7 +34,16 @@ if (box && n) {
   box.hidden = false;
 }
 const today = new Date(now + 9 * 36e5);
-document.querySelectorAll(`.week [data-day="${today.getUTCDay()}"]`).forEach(e => { e.classList.add('today'); e.setAttribute('aria-current', 'date'); });
+const todayFixed = (mass.special || []).filter(s => s.date === today.toISOString().slice(0, 10));
+document.querySelectorAll(`.week [data-day="${today.getUTCDay()}"]`).forEach(e => {
+  e.classList.add('today'); e.setAttribute('aria-current', 'date');
+  if (!todayFixed.length) return;
+  e.querySelectorAll('p').forEach(p => p.remove());
+  todayFixed.forEach(s => {
+    const p = document.createElement('p'), b = document.createElement('strong'), t = document.createElement('small');
+    b.textContent = s.time ? korean(s.time) : '미사 없음'; t.textContent = `${s.title} (오늘만)`; p.append(b, t); e.append(p);
+  });
+});
 // 지난 행사 미사는 숨긴다.
 document.querySelectorAll('.special').forEach(ul => {
   ul.querySelectorAll('[data-date]').forEach(li => { if (li.dataset.date < today.toISOString().slice(0, 10)) li.remove(); });

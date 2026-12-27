@@ -12,10 +12,10 @@ collections:
   notices: { output: true, permalink: "/notices/:name/" }
   bulletins: { output: true, permalink: "/bulletins/:name/" }
   albums: { output: true, permalink: "/albums/:name/" }
-  pages: { output: true }
+  intro: { output: true }
 defaults:
   - { scope: { path: "", type: notices }, values: { layout: post, board: 공지, board_url: /notices/, cms: notices } }
   - { scope: { path: "", type: bulletins }, values: { layout: post, board: 주보, board_url: /bulletins/, cms: bulletins } }
   - { scope: { path: "", type: albums }, values: { layout: post, board: 사진, board_url: /albums/, cms: albums } }
-  - { scope: { path: "", type: pages }, values: { layout: page, cms: pages } }
+  - { scope: { path: "", type: intro }, values: { layout: page, cms: intro } }
 exclude: [README.md, LICENSE]
