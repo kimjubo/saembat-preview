@@ -8,14 +8,16 @@ timezone: Asia/Seoul
 future: true
 # 시안일 때 true. 맨 위 안내줄이 나오고 검색 노출을 막는다.
 demo: true
+# 로그인 서버 주소. 비어 있으면 연습 화면으로 간다.
+admin_url: ""
 collections:
   notices: { output: true, permalink: "/notices/:name/" }
   bulletins: { output: true, permalink: "/bulletins/:name/" }
   albums: { output: true, permalink: "/albums/:name/" }
   intro: { output: true }
 defaults:
-  - { scope: { path: "", type: notices }, values: { layout: post, board: 공지, board_url: /notices/, cms: notices } }
-  - { scope: { path: "", type: bulletins }, values: { layout: post, board: 주보, board_url: /bulletins/, cms: bulletins } }
-  - { scope: { path: "", type: albums }, values: { layout: post, board: 사진, board_url: /albums/, cms: albums } }
-  - { scope: { path: "", type: intro }, values: { layout: page, cms: intro } }
-exclude: [README.md, LICENSE]
+  - { scope: { path: "", type: notices }, values: { layout: post, board: 공지, board_url: /notices/ } }
+  - { scope: { path: "", type: bulletins }, values: { layout: post, board: 주보, board_url: /bulletins/ } }
+  - { scope: { path: "", type: albums }, values: { layout: post, board: 사진, board_url: /albums/ } }
+  - { scope: { path: "", type: intro }, values: { layout: page } }
+exclude: [README.md, LICENSE, server]

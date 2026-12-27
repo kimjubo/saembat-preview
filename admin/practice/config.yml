@@ -1,5 +1,0 @@
----
----
-backend:
-  name: test-repo
-{% include cms-config.yml %}

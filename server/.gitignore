@@ -1,0 +1,8 @@
+.secret*
+.dev.vars
+.wrangler/
+.account*
+.issue.sql
+.admin-url
+node_modules/
+wrangler.local.jsonc
