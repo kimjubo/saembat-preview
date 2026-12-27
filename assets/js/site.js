@@ -49,3 +49,17 @@ document.querySelectorAll('.special').forEach(ul => {
   ul.querySelectorAll('[data-date]').forEach(li => { if (li.dataset.date < today.toISOString().slice(0, 10)) li.remove(); });
   if (!ul.children.length) ul.innerHTML = '<li><span>예정된 날짜가 없습니다. 평소 시간대로 봉헌합니다.</span></li>';
 });
+
+// 브라우저는 한 번 본 페이지를 10분쯤 그대로 보여 준다. 새로 올라온 내용이 있으면 한 번만 다시 받는다.
+async function refresh() {
+  const { commit } = await fetch(`${document.querySelector('.brand').pathname}version.json?${Date.now()}`, { cache: 'no-store' }).then(r => r.json());
+  const key = `saembat-${location.pathname}`;
+  if (!commit || commit === document.querySelector('meta[name=build]').content || sessionStorage.getItem(key) === commit) return;
+  sessionStorage.setItem(key, commit);
+  await fetch(location.href, { cache: 'reload' });
+  location.reload();
+}
+const check = () => refresh().catch(() => {});
+check();
+addEventListener('pageshow', e => { if (e.persisted) check(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });

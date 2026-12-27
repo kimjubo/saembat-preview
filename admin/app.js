@@ -98,7 +98,7 @@ function track(link) {
   (async function look() {
     if (id !== tracker || Date.now() > until) return;
     const v = await fetch(`${SITE}/version.json?${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
-    if (v.commit === want) toast('홈페이지에 나왔습니다.', false, SITE + link); else setTimeout(look, 6000);
+    if (v.commit === want) toast('홈페이지에 나왔습니다.', false, `${SITE + link}?v=${want.slice(0, 7)}`); else setTimeout(look, 6000);
   })();
 }
 async function shrink(file) {
