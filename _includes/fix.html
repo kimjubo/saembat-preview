@@ -1,0 +1,2 @@
+{%- assign b = site.baseurl | append: "/" -%}{%- assign s1 = 'src="' | append: b -%}{%- assign h1 = 'href="' | append: b -%}
+{{- include.html | replace: 'src="/', s1 | replace: 'href="/', h1 -}}

@@ -1,0 +1,11 @@
+---
+---
+backend:
+  name: github
+  repo: {{ site.repository }}
+  branch: main
+  commit_messages:
+    create: "{% raw %}{{collection}} 새 글: {{slug}}{% endraw %}"
+    update: "{% raw %}{{collection}} 고침: {{slug}}{% endraw %}"
+    delete: "{% raw %}{{collection}} 지움: {{slug}}{% endraw %}"
+{% include cms-config.yml %}

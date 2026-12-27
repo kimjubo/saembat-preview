@@ -1,0 +1,9 @@
+{%- assign names = "일,월,화,수,목,금,토" | split: "," -%}
+<ol class="week">
+{%- for n in names %}{% assign d = forloop.index0 | append: "" %}
+<li data-day="{{ d }}"><h3>{{ n }}<span>요일</span></h3>
+{%- for m in site.data.mass.church %}{% if m.day == d %}
+<p><strong>{% include time.html t=m.time %}</strong>{% if m.first or m.name != "" %}<small>{% if m.first %}첫 토요일, {% endif %}{{ m.name | escape }}</small>{% endif %}</p>
+{%- endif %}{% endfor %}</li>
+{%- endfor %}
+</ol>

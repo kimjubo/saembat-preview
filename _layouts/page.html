@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<article class="wrap page">
+<header><h1>{{ page.title | escape }}</h1>{% if page.summary %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}</header>
+<div class="prose">{% include fix.html html=content %}</div>
+</article>

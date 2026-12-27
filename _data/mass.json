@@ -1,0 +1,27 @@
+{
+  "church": [
+    { "day": "0", "time": "11:00", "name": "교중미사", "first": false },
+    { "day": "1", "time": "06:30", "name": "", "first": false },
+    { "day": "2", "time": "19:30", "name": "", "first": false },
+    { "day": "3", "time": "10:00", "name": "", "first": false },
+    { "day": "4", "time": "19:30", "name": "", "first": false },
+    { "day": "5", "time": "10:00", "name": "", "first": false },
+    { "day": "6", "time": "10:00", "name": "성모신심미사", "first": true },
+    { "day": "6", "time": "19:30", "name": "주일미사", "first": false }
+  ],
+  "mission": [
+    { "label": "10월부터 4월까지", "time": "18:30" },
+    { "label": "5월부터 9월까지", "time": "19:30" }
+  ],
+  "special": [
+    { "date": "2026-12-28", "time": "19:00", "title": "새 사제 순회 미사", "note": "새벽 6시 30분 미사는 없습니다." },
+    { "date": "2027-01-01", "time": "11:00", "title": "천주의 성모 마리아 대축일", "note": "미사 후 음식 나눔이 있습니다." }
+  ],
+  "sacraments": [
+    { "name": "고해성사", "when": "미사 30분 전" },
+    { "name": "환자 영성체", "when": "첫 금요일 오전, 오후, 저녁" },
+    { "name": "성시간", "when": "첫 목요일 미사 후" },
+    { "name": "유아세례", "when": "사무실에 신청" },
+    { "name": "예비자 교리", "when": "매 주일 오전 9시 30분" }
+  ]
+}

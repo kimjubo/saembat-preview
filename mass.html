@@ -1,0 +1,10 @@
+---
+layout: default
+title: 미사·성사
+permalink: /mass/
+---
+<div class="wrap page wide"><header><h1>미사·성사</h1></header>
+<h2>본당 미사</h2>{% include week.html %}
+<div class="two"><div><h2>날짜가 정해진 미사</h2>{% include special.html %}</div>
+<div><h2>발산공소 주일 미사</h2><ul class="plain">{% for m in site.data.mass.mission %}<li><span>{{ m.label | escape }}</span><strong>{% include time.html t=m.time %}</strong></li>{% endfor %}</ul></div></div>
+<h2>성사와 교리</h2><ul class="plain">{% for m in site.data.mass.sacraments %}<li><span>{{ m.name | escape }}</span><strong>{{ m.when | escape }}</strong></li>{% endfor %}</ul></div>

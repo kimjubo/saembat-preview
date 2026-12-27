@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="wrap page">
+<header><h1>{{ page.title | escape }}</h1><p class="lead"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></p></header>
+<div class="prose">{% include fix.html html=content %}
+{% if page.photos.size > 0 %}<div class="photos">{% for p in page.photos %}<a href="{{ p | relative_url }}"><img src="{{ p | relative_url }}" alt="{{ page.title | escape }} 사진 {{ forloop.index }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+{% if page.file and page.file != "" %}<p><a class="btn" href="{{ page.file | relative_url }}">주보 열기</a></p>{% endif %}
+{% if page.link and page.link != "" %}<p>아직 새 홈페이지로 옮기지 않은 자료입니다.</p><p><a class="btn" href="{{ page.link }}">지금 홈페이지에서 보기</a></p>{% endif %}
+</div>
+<p class="back"><a href="{{ page.board_url | relative_url }}">{{ page.board }} 목록으로</a></p>
+</article>

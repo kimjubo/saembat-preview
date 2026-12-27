@@ -1,0 +1,5 @@
+<ul class="rows">
+{%- for p in include.items limit: include.limit %}
+<li><a href="{{ p.url | relative_url }}"><span class="t">{% if p.pinned %}<b class="pin">중요</b> {% endif %}{{ p.title | escape }}</span><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%Y. %-m. %-d." }}</time></a></li>
+{%- endfor %}
+</ul>

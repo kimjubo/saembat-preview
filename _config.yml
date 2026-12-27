@@ -1,0 +1,21 @@
+title: 샘밭성당
+description: 천주교 춘천교구 샘밭성당. 미사 시간, 공지, 주보, 오시는 길.
+lang: ko
+url: https://kimjubo.github.io
+baseurl: /saembat-preview
+repository: kimjubo/saembat-preview
+timezone: Asia/Seoul
+future: true
+# 시안일 때 true. 맨 위 안내줄이 나오고 검색 노출을 막는다.
+demo: true
+collections:
+  notices: { output: true, permalink: "/notices/:name/" }
+  bulletins: { output: true, permalink: "/bulletins/:name/" }
+  albums: { output: true, permalink: "/albums/:name/" }
+  pages: { output: true }
+defaults:
+  - { scope: { path: "", type: notices }, values: { layout: post, board: 공지, board_url: /notices/, cms: notices } }
+  - { scope: { path: "", type: bulletins }, values: { layout: post, board: 주보, board_url: /bulletins/, cms: bulletins } }
+  - { scope: { path: "", type: albums }, values: { layout: post, board: 사진, board_url: /albums/, cms: albums } }
+  - { scope: { path: "", type: pages }, values: { layout: page, cms: pages } }
+exclude: [README.md, LICENSE]

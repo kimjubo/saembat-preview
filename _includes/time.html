@@ -1,0 +1,2 @@
+{%- assign p = include.t | split: ":" -%}{%- assign h = p[0] | plus: 0 -%}{%- assign m = p[1] | plus: 0 -%}
+{%- if h < 12 -%}오전{%- elsif h < 18 -%}오후{%- else -%}저녁{%- endif %} {% if h > 12 %}{{ h | minus: 12 }}{% else %}{{ h }}{% endif %}{% if m == 0 %}시{% else %}:{{ p[1] }}{% endif -%}

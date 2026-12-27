@@ -1,0 +1,6 @@
+<ul class="special">
+{%- assign sp = site.data.mass.special | sort: "date" -%}
+{%- for s in sp %}
+<li data-date="{{ s.date }}"><time datetime="{{ s.date }}">{{ s.date | date: "%-m월 %-d일" }}</time><div><strong>{{ s.title | escape }}</strong><span>{% if s.time and s.time != "" %}{% include time.html t=s.time %}{% else %}미사 없음{% endif %}{% if s.note and s.note != "" %}. {{ s.note | escape }}{% endif %}</span></div></li>
+{%- endfor %}
+</ul>
