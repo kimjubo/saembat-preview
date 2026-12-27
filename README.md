@@ -3,6 +3,7 @@
 천주교 춘천교구 샘밭성당에 제안하려고 만든 **비공식 시안**입니다. 공식 홈페이지는 http://saembat.org 입니다.
 
 - 보기: https://kimjubo.github.io/saembat-preview/
+- 관리자 로그인: https://saembat-admin.kimjubo-407.workers.dev/
 - 관리자 연습 화면(로그인 없음): https://kimjubo.github.io/saembat-preview/admin/
 
 ## 구조
@@ -20,11 +21,13 @@
 
 `server` 폴더에서 한다. 토큰은 명령이 물을 때만 붙여 넣고 파일이나 메신저에 남기지 않는다.
 
-1. `npx wrangler d1 create saembat-admin` 결과의 id를 `wrangler.jsonc`의 `DB_ID` 자리에 넣는다.
+1. `npx wrangler d1 create saembat-admin` 결과의 id를 `wrangler.jsonc`의 `database_id`에 넣는다.
 2. `npx wrangler d1 execute saembat-admin --remote --file schema.sql`
 3. `npx wrangler deploy` 결과의 주소를 `server/.admin-url`과 `_config.yml`의 `admin_url`에 넣는다(끝에 `/`).
 4. 이 저장소의 Contents 쓰기만 되는 GitHub 토큰을 만들어 `npx wrangler secret put GITHUB_TOKEN`에 붙여 넣는다.
 5. `node issue.mjs 아이디 이름`으로 계정을 만든다. 비밀번호를 잊었을 때도 같다.
+
+`admin/`이나 `server/`를 고친 뒤에는 `npx wrangler deploy`를 다시 한다. GitHub 토큰은 기한이 끝나기 전에 새로 만들어 4번을 다시 한다.
 
 ## 정식 공개할 때
 

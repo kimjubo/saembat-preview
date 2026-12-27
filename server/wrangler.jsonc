@@ -2,10 +2,12 @@
   "name": "saembat-admin",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": false },
   "assets": { "directory": "../admin" },
   "vars": { "REPO": "kimjubo/saembat-preview", "BRANCH": "main" },
-  "d1_databases": [{ "binding": "DB", "database_name": "saembat-admin", "database_id": "DB_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "saembat-admin", "database_id": "64335162-ce70-4cd1-9334-9548369ffdb9" }],
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "2001", "simple": { "limit": 8, "period": 60 } }
   ]

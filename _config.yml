@@ -9,7 +9,7 @@ future: true
 # 시안일 때 true. 맨 위 안내줄이 나오고 검색 노출을 막는다.
 demo: true
 # 로그인 서버 주소. 비어 있으면 연습 화면으로 간다.
-admin_url: ""
+admin_url: "https://saembat-admin.kimjubo-407.workers.dev/"
 collections:
   notices: { output: true, permalink: "/notices/:name/" }
   bulletins: { output: true, permalink: "/bulletins/:name/" }

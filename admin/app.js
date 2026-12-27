@@ -2,7 +2,8 @@
 const SITE = 'https://kimjubo.github.io/saembat-preview';
 const REPO = 'kimjubo/saembat-preview';
 // GitHub Pages에는 로그인 서버가 없으므로 언제나 연습 화면으로 연다.
-const practice = location.origin === new URL(SITE).origin || new URLSearchParams(location.search).has('practice');
+const onSite = location.origin === new URL(SITE).origin;
+const practice = onSite || new URLSearchParams(location.search).has('practice');
 const app = document.getElementById('app');
 const TYPES = {
   notices: { menu: '공지', one: '공지', add: '공지 쓰기', done: '공지를', hint: '예: 구역 모임 안내' },
@@ -11,7 +12,7 @@ const TYPES = {
   intro: { menu: '소개 글', one: '소개 글', done: '소개 글을' }
 };
 const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
-let files = {}, head = '', me = null, dirty = false, tracker = 0;
+let files = {}, head = '', saved = '', me = null, dirty = false, tracker = 0;
 const local = {}; // 방금 올려서 아직 홈페이지에 없는 사진의 임시 주소
 
 /* 도구 */
@@ -64,6 +65,7 @@ const uploadsIn = text => new Set(String(text).match(/\/assets\/uploads\/[a-z0-9
 /* 올리기 */
 const base64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
 async function publish(message, texts, uploads, onStep) {
+  let latest;
   const next = { ...files, ...texts };
   for (const p in next) if (next[p] == null) delete next[p];
   const kept = new Set(Object.values(next).flatMap(t => [...uploadsIn(t)]));
@@ -80,15 +82,19 @@ async function publish(message, texts, uploads, onStep) {
     onStep?.('저장하는 중');
     for (const [path, text] of Object.entries(texts)) changes.push(text == null ? { path, delete: true } : { path, text });
     for (const u of gone) changes.push({ path: u.slice(1), delete: true });
-    head = (await call('publish', { head, message, changes })).head;
+    const done = await call('publish', { head, message, changes });
+    saved = done.head;
+    // 그사이 다른 사람이 다른 글을 고쳤으면 그것까지 다시 받아 온다.
+    if (done.stale) latest = await call('content').catch(() => null); else head = saved;
   }
   adds.forEach(u => { local[u.path] ||= URL.createObjectURL(u.blob); });
   files = next; dirty = false;
+  if (latest) ({ head, files } = latest);
 }
 function track(link) {
   if (practice) return toast('연습이라 이 화면에서만 바뀌었습니다. 실제 홈페이지는 그대로입니다.');
   toast('저장했습니다. 1~2분 뒤 홈페이지에 나옵니다.');
-  const want = head, id = ++tracker, until = Date.now() + 5 * 6e4;
+  const want = saved, id = ++tracker, until = Date.now() + 5 * 6e4;
   (async function look() {
     if (id !== tracker || Date.now() > until) return;
     const v = await fetch(`${SITE}/version.json?${Date.now()}`, { cache: 'no-store' }).then(r => r.json()).catch(() => ({}));
@@ -119,7 +125,7 @@ function shell(active, ...body) {
       h('a', { href: '#/', className: 'brand' }, h('img', { src: 'icon.svg', alt: '' }), '샘밭성당 관리자'),
       h('span', { className: 'grow' }),
       h('a', { href: SITE + '/', target: '_blank', rel: 'noopener' }, '홈페이지'),
-      !practice && h('button', { className: 'link', onclick: logout }, '로그아웃')),
+      practice ? !onSite && h('a', { href: location.pathname }, '로그인') : h('button', { className: 'link', onclick: logout }, '로그아웃')),
     h('div', { className: 'body' },
       h('nav', { 'aria-label': '관리 메뉴' }, item('', '처음'), ...Object.entries(TYPES).map(([k, t]) => item(k, t.menu)), item('mass', '미사 시간'), item('site', '첫 화면과 연락처'), !practice && item('password', '비밀번호 바꾸기')),
       h('main', { tabIndex: -1 }, ...body)));

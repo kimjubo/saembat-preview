@@ -75,16 +75,21 @@ async function publish(env, user, { head, message, changes }) {
     }
   }
   const repo = `/repos/${env.REPO}/git`;
-  const ref = await gh(env, `${repo}/ref/heads/${env.BRANCH}`);
-  const moved = '그사이 다른 사람이 홈페이지를 고쳤습니다. 화면을 새로 고친 뒤 다시 해 주세요.';
-  if (ref.object.sha !== head) return fail(409, moved);
-  const base = await gh(env, `${repo}/commits/${head}`);
+  const now = (await gh(env, `${repo}/ref/heads/${env.BRANCH}`)).object.sha;
+  const moved = '그사이 다른 사람이 같은 내용을 고쳤습니다. 쓰던 글을 복사해 두고, 화면을 새로 고친 뒤 다시 해 주세요.';
+  if (now !== head) {
+    // 그사이 다른 글이 바뀐 것은 괜찮다. 같은 파일이 바뀌었을 때만 멈춘다.
+    const { status, files = [] } = await gh(env, `/repos/${env.REPO}/compare/${head}...${now}`).catch(() => ({}));
+    const touched = new Set(files.flatMap(f => [f.filename, f.previous_filename]));
+    if (status !== 'ahead' || files.length >= 300 || tree.some(t => touched.has(t.path))) return fail(409, moved);
+  }
+  const base = await gh(env, `${repo}/commits/${now}`);
   const made = await gh(env, `${repo}/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
   const text = String(message || '홈페이지 고침').replace(/\s+/g, ' ').slice(0, 100);
-  const commit = await gh(env, `${repo}/commits`, { method: 'POST', body: JSON.stringify({ message: `${text}\n\n관리자: ${user.id}`, tree: made.sha, parents: [head] }) });
+  const commit = await gh(env, `${repo}/commits`, { method: 'POST', body: JSON.stringify({ message: `${text}\n\n관리자: ${user.id}`, tree: made.sha, parents: [now] }) });
   try { await gh(env, `${repo}/refs/heads/${env.BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) }); }
   catch (e) { if (e.status === 422 || e.status === 409) return fail(409, moved); throw e; }
-  return json({ head: commit.sha });
+  return json({ head: commit.sha, stale: now !== head });
 }
 
 async function api(req, env, path) {
