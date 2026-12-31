@@ -3,5 +3,6 @@ layout: default
 title: 공지
 permalink: /notices/
 ---
-<div class="wrap page"><header><h1>공지</h1></header>
-{% assign a = site.notices | sort: "date" | reverse %}{% include list.html items=a limit=500 %}</div>
+<div class="page"><header><div class="wrap"><h1>공지</h1></div></header>
+<div class="paper"><div class="wrap">
+{% assign a = site.notices | sort: "date" | reverse %}{% include list.html items=a limit=500 %}</div></div></div>

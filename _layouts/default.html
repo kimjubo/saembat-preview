@@ -16,6 +16,7 @@
 <script>if(localStorage.getItem('saembat-big')==='1')document.documentElement.classList.add('big')</script>
 </head>
 <body>
+<div class="forest"><img src="{{ site.data.site.hero_image | relative_url }}" alt="{% if page.url == "/" %}{{ site.data.site.hero_alt | escape }}{% endif %}" fetchpriority="high"></div>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 {% if site.demo %}<p class="demo">시험용 시안입니다. 샘밭성당이 운영하는 공식 홈페이지는 <a href="http://saembat.org/">saembat.org</a>입니다.</p>{% endif %}
 <header class="top">

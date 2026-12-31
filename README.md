@@ -39,4 +39,4 @@
 
 - 디자인: [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(MIT)의 Starbucks DESIGN.md에서 색 역할과 단추, 카드 규칙을 참고했습니다. Starbucks와 관계없으며 로고와 전용 글꼴은 쓰지 않았습니다.
 - 글쓰기 칸: [TOAST UI Editor](https://github.com/nhn/tui.editor)(MIT), 글꼴: [Pretendard](https://github.com/orioncactus/pretendard)(OFL)
-- 사진: Adobe Stock 539006970, 329335303. 샘밭성당 사진이 아니며, 이 저장소에서 따로 내려받아 다시 쓸 수 없습니다.
+- 사진: Adobe Stock 495121611(경주 소나무 숲, 녹색을 입힘), 329335303. 샘밭성당 사진이 아니며, 이 저장소에서 따로 내려받아 다시 쓸 수 없습니다.

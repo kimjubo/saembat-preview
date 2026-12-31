@@ -278,17 +278,17 @@ function massPage() {
 function sitePage() {
   const s = JSON.parse(files['_data/site.json']), uploads = [];
   const text = (k, label, long) => field(label, h(long ? 'textarea' : 'input', { value: s[k] || '', rows: 3, oninput: e => { s[k] = e.target.value; touch(); } }));
-  const photo = (k, label) => {
+  const photo = (k, label, hint) => {
     const img = h('img', { src: imgUrl(s[k]), alt: '' });
     const pick = h('input', { type: 'file', accept: 'image/*', onchange: async () => { if (!pick.files[0]) return; try { const u = await shrink(pick.files[0]); uploads.push(u); s[k] = u.path; img.src = local[u.path]; touch(); } catch (e) { toast(e.message, true); } } });
-    return h('div', { className: 'photo' }, img, field(label, pick));
+    return h('div', { className: 'photo' }, img, field(label, pick, hint));
   };
   const save = async step => {
     if (['headline', 'office_phone', 'address'].some(k => !s[k].trim())) throw new Error('큰 문구, 사무실 전화, 주소는 비워 둘 수 없습니다.');
     await publish('첫 화면과 연락처 고침', { '_data/site.json': JSON.stringify(s, null, 2) + '\n' }, uploads, step); track('/'); sitePage();
   };
   shell('site', h('h1', {}, '첫 화면과 연락처'), h('div', { className: 'form' },
-    h('h2', {}, '첫 화면'), text('headline', '큰 문구'), text('intro', '인사말', true), photo('hero_image', '큰 사진 바꾸기'), text('hero_alt', '큰 사진 설명. 눈이 불편한 분께 읽어 드립니다'),
+    h('h2', {}, '첫 화면'), text('headline', '큰 문구'), text('intro', '인사말', true), photo('hero_image', '바탕 사진 바꾸기', '모든 페이지 뒤에 깔립니다. 어둡고 가로로 긴 사진이 어울립니다.'), text('hero_alt', '바탕 사진 설명. 눈이 불편한 분께 읽어 드립니다'),
     h('h2', {}, '예비자 안내'), text('welcome_title', '제목'), text('welcome_text', '내용', true), photo('welcome_image', '사진 바꾸기'),
     h('h2', {}, '연락처'), text('office_phone', '사무실 전화'), text('rectory_phone', '주임신부 전화'), text('fax', '팩스'), text('postcode', '우편번호'), text('address', '주소')),
     h('div', { className: 'sticky' }, actions('고친 내용 올리기', save)));

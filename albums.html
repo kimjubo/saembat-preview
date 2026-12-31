@@ -3,5 +3,6 @@ layout: default
 title: 사진
 permalink: /albums/
 ---
-<div class="wrap page"><header><h1>사진</h1></header>
-{% assign a = site.albums | sort: "date" | reverse %}{% include list.html items=a limit=500 %}</div>
+<div class="page"><header><div class="wrap"><h1>사진</h1></div></header>
+<div class="paper"><div class="wrap">
+{% assign a = site.albums | sort: "date" | reverse %}{% include list.html items=a limit=500 %}</div></div></div>

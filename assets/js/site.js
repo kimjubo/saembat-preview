@@ -63,3 +63,12 @@ const check = () => refresh().catch(() => {});
 check();
 addEventListener('pageshow', e => { if (e.persisted) check(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+
+// 바탕 숲을 스크롤보다 훨씬 느리게 밀어 올린다. 동작 줄이기를 켠 사람에게는 움직이지 않는다.
+const forest = document.querySelector('.forest img');
+if (forest && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let busy = false;
+  const drift = () => { busy = false; forest.style.transform = `translate3d(0,${-Math.min(scrollY * .1, forest.offsetHeight * .2)}px,0)`; };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(drift); } }, { passive: true });
+  drift();
+}

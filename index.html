@@ -3,25 +3,24 @@ layout: default
 ---
 {% assign s = site.data.site %}{% assign mass = site.data.mass %}
 <section class="hero">
-<div class="words"><h1>{{ s.headline | escape }}</h1><p>{{ s.intro | escape }}</p>
+<div class="wrap words"><h1>{{ s.headline | escape }}</h1><p>{{ s.intro | escape }}</p>
 <div class="next" aria-live="polite" hidden><span>다음 미사</span><strong></strong><em></em></div>
-<p class="acts"><a class="btn" href="#mass-times">미사 시간 보기</a><a class="btn line" href="#way">오시는 길</a></p></div>
-<img src="{{ s.hero_image | relative_url }}" alt="{{ s.hero_alt | escape }}" width="1400" height="1028" fetchpriority="high">
+<p class="acts"><a class="btn" href="#mass-times">미사 시간 보기</a><a class="btn ghost" href="#way">오시는 길</a></p></div>
 </section>
-<section class="wrap block" id="mass-times"><h2>미사 시간</h2>
+<section class="paper" id="mass-times"><div class="wrap block"><h2>미사 시간</h2>
 {% include week.html %}
 <div class="two">
 <div><h3>날짜가 정해진 미사</h3>{% include special.html %}</div>
 <div><h3>발산공소 주일 미사</h3><ul class="plain">{% for m in mass.mission %}<li><span>{{ m.label | escape }}</span><strong>{% include time.html t=m.time %}</strong></li>{% endfor %}</ul></div>
 </div>
-</section>
-<section class="cream"><div class="wrap block two">
+</div></section>
+<section class="glade"><div class="wrap block two">
 <div><h2>공지</h2>{% assign a = site.notices | sort: "date" | reverse %}{% include list.html items=a limit=4 %}<p class="more"><a href="{{ '/notices/' | relative_url }}">공지 모두 보기</a></p></div>
 <div><h2>주보</h2>{% assign a = site.bulletins | sort: "date" | reverse %}{% include list.html items=a limit=4 %}<p class="more"><a href="{{ '/bulletins/' | relative_url }}">주보 모두 보기</a></p></div>
 </div></section>
 <section class="welcome"><div class="words"><h2>{{ s.welcome_title | escape }}</h2><p>{{ s.welcome_text | escape }}</p><p class="acts"><a class="btn white" href="tel:{{ s.office_phone }}">{{ s.office_phone }}</a><a class="btn ghost" href="{{ '/mass/' | relative_url }}">성사 안내</a></p></div>
 <img src="{{ s.welcome_image | relative_url }}" alt="" loading="lazy" width="1000" height="667"></section>
-<section class="wrap block two" id="way">
+<section class="paper" id="way"><div class="wrap block two">
 <div><h2>오시는 길</h2><p class="addr">{{ s.address | escape }}</p><p class="acts"><a class="btn" href="https://map.naver.com/p/search/{{ s.address | url_encode | replace: '+', '%20' }}">네이버 지도</a><a class="btn line" href="https://map.kakao.com/?q={{ s.address | url_encode }}">카카오맵</a></p></div>
 <div><h3>전화</h3><ul class="plain"><li><span>사무실</span><strong><a href="tel:{{ s.office_phone }}">{{ s.office_phone }}</a></strong></li><li><span>주임신부</span><strong><a href="tel:{{ s.rectory_phone }}">{{ s.rectory_phone }}</a></strong></li></ul></div>
-</section>
+</div></section>
